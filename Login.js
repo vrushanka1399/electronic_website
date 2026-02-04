@@ -1,47 +1,48 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import "../styles/auth.css";
 
-function Login() {
+
+export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
 
   const handleLogin = () => {
-    if (!email || !password) {
-      alert("All fields mandatory");
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (!user) {
+      alert("No account found. Signup first.");
       return;
     }
 
-    // fake login
-    localStorage.setItem("user", email);
+    if (user.email !== email || user.password !== password) {
+      alert("Invalid credentials");
+      return;
+    }
 
-    alert("Login successful");
+    // Login session
+    localStorage.setItem("loggedIn", "true");
 
     navigate("/");
   };
 
   return (
-    <div style={{ padding: 40 }}>
+      
+    <div className="auth-container">
       <h2>Login</h2>
 
-      <input
-        placeholder="Email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
+      <input placeholder="Email" onChange={e => setEmail(e.target.value)} />
       <br /><br />
 
-      <input
-        type="password"
-        placeholder="Password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-      />
+      <input type="password" placeholder="Password" onChange={e => setPassword(e.target.value)} />
       <br /><br />
 
       <button onClick={handleLogin}>Login</button>
+
+      <p>
+        New user? <Link to="/signup">Signup</Link>
+      </p>
     </div>
   );
 }
-
-export default Login;

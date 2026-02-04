@@ -1,40 +1,30 @@
 import { Link, useNavigate } from "react-router-dom";
-import "./Navbar.css";
 
 export default function Navbar() {
   const navigate = useNavigate();
-  const user = localStorage.getItem("user");
+
+  const user = JSON.parse(localStorage.getItem("user"));
+  const loggedIn = localStorage.getItem("loggedIn");
 
   const logout = () => {
-    localStorage.removeItem("user");
-    alert("Logged out");
+    localStorage.removeItem("loggedIn");
     navigate("/login");
   };
 
   return (
-    <div className="navbar">
-      <div className="nav-left">
-        <Link to="/">Home</Link>
-        <Link to="/about">About</Link>
-        <Link to="/category/earbuds">Categories</Link>
-      </div>
+    <div style={{ padding: 10 }}>
+      <Link to="/">Home</Link> | <Link to="/cart">Cart</Link>
 
-      <h2>ElectroShop</h2>
-
-      <div className="nav-right">
-        <Link to="/cart">Cart</Link>
-
-        {!user ? (
-          <Link to="/login">
-            <button>Login</button>
-          </Link>
-        ) : (
-          <>
-            <span style={{ marginRight: 10 }}>{user}</span>
-            <button onClick={logout}>Logout</button>
-          </>
-        )}
-      </div>
+      {loggedIn ? (
+        <>
+          <span style={{ marginLeft: 10 }}>{user?.email}</span>
+          <button onClick={logout}>Logout</button>
+        </>
+      ) : (
+        <Link to="/login">
+          <button>Login</button>
+        </Link>
+      )}
     </div>
   );
 }

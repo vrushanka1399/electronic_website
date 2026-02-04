@@ -1,29 +1,27 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Category from "./pages/Category";
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import Forgot from "./pages/Forgot";
 import Product from "./pages/Product";
 import Cart from "./pages/Cart";
-import Login from "./pages/Login";
-import Navbar from "./components/Navbar";
 
-function App() {
+import { Routes, Route } from "react-router-dom";
+
+export default function App() {
   return (
-    <BrowserRouter>
+    <>
       <Navbar />
 
       <Routes>
-        <Route path="/" element={<Category />} />
-
-        {/* Category list */}
-        <Route path="/categories" element={<Category />} />
-
-        {/* Products by category */}
+        <Route path="/" element={<Home />} />
         <Route path="/category/:slug" element={<Product />} />
-
         <Route path="/cart" element={<Cart />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/forgot" element={<Forgot />} />
+
       </Routes>
-    </BrowserRouter>
+    </>
   );
 }
-
-export default App;
