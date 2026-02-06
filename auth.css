@@ -1,32 +1,55 @@
-.auth-container {
-  max-width: 400px;
-  margin: 60px auto;
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f6fa;
+}
+
+.auth-box {
+  width: 100%;
+  max-width: 380px;
+  background: white;
   padding: 30px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
-.auth-container h2 {
+.auth-box h2 {
   text-align: center;
+  margin-bottom: 20px;
 }
 
-.auth-container input {
+.auth-box input {
   width: 100%;
   padding: 10px;
-  margin-top: 10px;
+  margin-top: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
 }
 
-.auth-container button {
+.auth-box button {
   width: 100%;
+  margin-top: 20px;
   padding: 10px;
-  margin-top: 15px;
-  background: black;
+  background: #000;
   color: white;
   border: none;
+  border-radius: 4px;
   cursor: pointer;
 }
 
-.auth-container p {
+.auth-box button:hover {
+  opacity: 0.85;
+}
+
+.auth-box p {
   text-align: center;
   margin-top: 15px;
+  font-size: 14px;
+}
+
+.auth-link {
+  color: blue;
+  cursor: pointer;
 }
